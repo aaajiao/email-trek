@@ -4,7 +4,7 @@
   "description": "",
   "main": "app.js",
   "scripts": {
-    "test": "node test/run.js && node test/paced-tests.js && node test/mongodb-driver.js",
+    "test": "node test/run.js && node test/paced-tests.js && node test/mongodb-driver.js && node test/dependency-compatibility.js",
     "start": "node app.js",
     "test:pacing": "node test/paced-tests.js",
     "test:mongodb": "node test/mongodb-driver.js",
@@ -13,27 +13,19 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "body-parser": "^1.19.0",
+    "body-parser": "^1.20.9",
     "chinese-name": "^0.3.0",
-    "debug": "^4.3.1",
-    "email-verify": "0.2.1",
-    "express": "^4.17.1",
+    "debug": "^4.4.3",
+    "express": "^4.22.3",
     "mongodb": "7.7.0",
-    "nodemailer": "^6.4.16",
+    "nodemailer": "^10.6.4",
     "normalize.css": "^8.0.1",
-    "pinyin": "2.9.1",
-    "socket.io": "^3.0.4"
+    "pinyin": "4.0.0",
+    "socket.io": "^4.8.4",
+    "validator": "^13.15.35"
   },
   "devDependencies": {
-    "ava": "^3.14.0",
-    "delay": "^4.4.0",
-    "eslint": "7.2.0",
-    "eslint-config-airbnb": "18.2.1",
-    "eslint-config-prettier": "^7.0.0",
-    "eslint-plugin-import": "^2.22.1",
-    "lodash": "^4.17.20",
-    "pre-commit": "^1.2.2",
-    "prettier": "^2.2.1"
+    "prettier": "^2.8.8"
   },
   "packageManager": "yarn@1.22.22",
   "engines": {

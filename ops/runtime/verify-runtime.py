@@ -9,7 +9,7 @@ import sys
 
 EXPECTED = 'v24.22.1'
 PACKAGES = {
-    'email': ['express', 'mongodb', 'nodemailer', 'socket.io', 'pinyin', 'email-verify'],
+    'email': ['express', 'mongodb', 'nodemailer', 'socket.io', 'pinyin', 'validator'],
     'bot': ['connect', 'express', 'jsonwebtoken', 'express-jwt', 'mongoose', 'nuxt', 'webpack'],
 }
 
