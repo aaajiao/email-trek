@@ -1,0 +1,21 @@
+# PRIVATE retained-image derivative; never publish the base or output image.
+# Supply the verified current application image explicitly, including its digest.
+ARG SOURCE_IMAGE
+FROM ${SOURCE_IMAGE} AS dependencies
+WORKDIR /dependency-refresh
+COPY package.json yarn.lock ./
+RUN test "$(node --version)" = "v24.22.1" \
+ && test "$(yarn --version)" = "1.22.22" \
+ && yarn install --production=true --frozen-lockfile --ignore-optional --ignore-scripts --non-interactive --cache-folder /dependency-cache \
+ && node -e "for (const [name, version] of Object.entries({express:'4.22.3', 'body-parser':'1.20.9', mongodb:'7.7.0', nodemailer:'10.6.4', 'socket.io':'4.8.4', pinyin:'4.0.0', validator:'13.15.35'})) { if (require(name + '/package.json').version !== version) throw new Error(name + ' version mismatch') }" \
+ && rm -rf /dependency-cache
+
+FROM ${SOURCE_IMAGE}
+WORKDIR /app
+RUN rm -rf /app/node_modules
+COPY --from=dependencies /dependency-refresh/node_modules /app/node_modules
+COPY package.json yarn.lock /app/
+COPY lib/legacySmtpVerifier.js lib/mail-address-generator.js /app/lib/
+COPY public/js/socket.io.min.js /app/public/js/
+# Inherit the existing entrypoint, command, environment and global PM2.
+# Review existing source/asset bind mounts independently before deployment.

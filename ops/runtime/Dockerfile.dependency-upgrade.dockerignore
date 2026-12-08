@@ -1,0 +1,13 @@
+*
+!ops/
+!ops/runtime/
+!ops/runtime/Dockerfile.dependency-upgrade
+!ops/runtime/Dockerfile.dependency-upgrade.dockerignore
+!package.json
+!yarn.lock
+!lib/
+!lib/legacySmtpVerifier.js
+!lib/mail-address-generator.js
+!public/
+!public/js/
+!public/js/socket.io.min.js

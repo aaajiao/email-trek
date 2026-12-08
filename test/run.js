@@ -245,7 +245,7 @@ test('lost quota state with existing key fails closed instead of resetting budge
 })
 test('SMTP parser requires complete multiline codes; refuses 250 in 550 body and distinguishes early/temporary failures', async () => {
   async function scenario(mode){let socket,handler;const commands=[];const noop=()=>{}
-    const mocks={module:{createRequire:()=>()=>({isEmail:()=>true})},dns:{resolveMx:(d,cb)=>cb(null,[{priority:1,exchange:'fixture.invalid'}])},net:{createConnection:()=>{
+    const mocks={validator:{isEmail:()=>true},dns:{resolveMx:(d,cb)=>cb(null,[{priority:1,exchange:'fixture.invalid'}])},net:{createConnection:()=>{
       socket=new EventEmitter();socket.setTimeout=noop;socket.destroy=()=>setImmediate(()=>socket.emit('close'));socket.end=()=>setImmediate(()=>socket.emit('end'));
       socket.write=text=>{commands.push(text.split(' ')[0].trim());setImmediate(()=>{
         if(text.startsWith('EHLO')){if(mode==='early')socket.emit('data',Buffer.from('550 refused\r\n'));else{socket.emit('data',Buffer.from('250-first line\r\n'));setImmediate(()=>socket.emit('data',Buffer.from('250 final line\r\n')))}}
@@ -253,7 +253,7 @@ test('SMTP parser requires complete multiline codes; refuses 250 in 550 body and
         else if(text.startsWith('RCPT'))socket.emit('data',Buffer.from(mode==='accepted'?'250 recipient OK\r\n':mode==='temporary'?'450 try later\r\n':'550 user250@example.test does not exist\r\n'))
         else if(text.startsWith('QUIT'))socket.emit('data',Buffer.from('221 bye\r\n'))
       })};setImmediate(()=>socket.emit('data',Buffer.from('220 fixture\r\n')));return socket}}}
-    const filename=path.join(root,'lib/legacySmtpVerifier.js'),mod={exports:{}};const req=name=>mocks[name];req.resolve=()=>'/fixture/email-verify/index.js'
+    const filename=path.join(root,'lib/legacySmtpVerifier.js'),mod={exports:{}};const req=name=>mocks[name]
     vm.runInNewContext(fs.readFileSync(filename,'utf8'),{module:mod,exports:mod.exports,require:req,console})
     const result=await new Promise((resolve,reject)=>mod.exports.verify('user250@example.test',{},(e,r)=>e?reject(e):resolve(r)))
     return {result,commands}}
